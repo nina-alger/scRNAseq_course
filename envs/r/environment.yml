@@ -1,0 +1,15 @@
+# envs/scrna-r.yml
+name: scrna-r
+channels:            # repeated here so someone without your ~/.condarc gets the same packages
+  - conda-forge
+  - bioconda
+  - nodefaults       # never fall back to Anaconda's defaults channel
+dependencies:
+  - r-base=4.5       # pin only what changes results
+  - r-seurat=5
+  - r-ggplot2
+  - r-patchwork
+  - r-dplyr
+  - r-remotes        # to install presto from GitHub
+  - r-languageserver # VS Code: autocompletion, help on hover
+  - r-httpgd         # VS Code: plot viewer
