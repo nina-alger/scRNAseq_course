@@ -1,0 +1,14 @@
+# Data: ignore everything in data/ except the README.md 
+data/*
+!data/README.md
+
+# Large saved objects (Seurat, scanpy)
+*.rds
+*.h5ad
+
+# Files that R, Python and VS Code create on their own
+.Rhistory
+.RData
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
