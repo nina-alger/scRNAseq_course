@@ -18,21 +18,34 @@ It is a work in progress. The commit history is part of the project, because it 
 
 | Part | Topic | Data | Status |
 |---|---|---|---|
-| 0 | Working environment and repository | none | In progress |
+| 0 | Working environment and repository | none | Done |
 | 1 | Core workflow in Seurat: quality control, normalisation, clustering, marker genes, annotation | PBMC 3k | Not started |
 | 2 | Same workflow in scanpy, comparison with Seurat, then integration of several samples | PBMC 3k, tumour B-cell atlas | Not started |
 | 3 | Deconvolution of bulk RNA-seq | GSE132040, Tabula Muris Senis | Not started |
 | 4 | Trajectories, cell–cell communication, regulon inference, first cluster jobs | To be decided | Not started |
 
-## Learning log
+### Learning log
 
 Newest entry first.
 
-### 22 December 2026: setting up
+#### 22 December 2026: setting up
 
-- **Did:** planned the four parts above. Replaced an old Miniconda installation with Miniforge, so that I have a single, clean conda.
-- **Learned:** conda is not only for Python. It can also install R, R packages and the system libraries they need. An environment is an ordinary folder on my computer, which I can delete and rebuild from a recipe file. The recipe belongs in Git and the folder does not.
-- **Next:** create the R environment, then load the PBMC 3k data and look at it before filtering anything.
+- **Did:** : 
+    - Replaced an old Miniconda installation with Miniforge
+    - Set the r/environment.yml and git repo
+    - Create the R environment and load the PBMC 3k data
+```sh
+conda env create -f envs/r/environment.yml   # reads the recipe; the env name comes from `name:` inside (path relative to where you are)  
+conda activate scrna-r
+
+# Freeze the exact versions; commit it with the recipe. Re-export each time you change the env.
+conda env export --no-builds | grep -v '^prefix:' > envs/r/environment.lock.yml
+````                 
+
+- **Learned:** 
+    - conda is not only for Python. It can also install R, R packages and the system libraries they need. 
+    - An environment is an ordinary folder on my computer, which I can delete and rebuild from a recipe file (`environment.yml`).
+    - How to share on github dependencies used with conda for a given project (repo)
 
 ## Data
 
